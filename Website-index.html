@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeLab · Vibe Coding</title>
+<meta name="claude:search" content="CodeLab, site de educação em programação e IA com cronograma por faixa etária, recursos e prompts, projetos publicados no GitHub, portal dos alunos, novidades do GitHub e troca de idioma em português, inglês e árabe.">
+<style>
+:root{--navy:#071A36;--navy2:#0b2d5c;--yellow:#FFC400;--blue:#168BFF;--gray:#F4F6FA;--text:#0B1B33;--muted:#5C6B82;--card:#fff;--bg:#F4F6FA;--shadow:0 8px 28px rgba(7,26,54,.08);--ease:cubic-bezier(.2,.8,.2,1)}
+body.dark{--bg:#06122a;--card:#0c1f3d;--text:#e9f0ff;--muted:#9fb0cc;--gray:#0c1f3d;--shadow:0 8px 28px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Poppins,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .4s,color .4s;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.2}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.6}
+header,main{position:relative;z-index:1}
+main{flex:1 0 auto;width:100%}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.2rem;margin-inline-end:auto;color:#fff;cursor:pointer}
+.logo .mark{background:var(--yellow);color:var(--navy);border-radius:10px;padding:2px 8px;font-family:ui-monospace,Consolas,monospace}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#c9d6ea;padding:8px 11px;border-radius:8px;font-weight:600}
+nav button:hover{color:#fff}
+nav button.active{color:var(--yellow);box-shadow:inset 0 -2px 0 var(--yellow)}
+.iconbtn{background:rgba(255,255,255,.08);border:0;color:#fff;width:38px;height:38px;border-radius:10px;font-size:1rem}
+.portal{background:var(--yellow);color:var(--navy);border:0;padding:9px 16px;border-radius:10px;font-weight:700}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:10px;padding:3px}
+.lang button{background:none;border:0;color:#c9d6ea;padding:5px 9px;border-radius:8px}
+.lang button.active{background:#fff;color:var(--navy)}
+.menu{display:none}
+.search{position:relative;max-width:1200px;margin:0 auto;padding:0 20px}
+.search-panel{display:none;position:absolute;left:20px;right:20px;top:0;background:var(--card);color:var(--text);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:14px;margin-top:8px}
+.search-panel.open{display:block;animation:fadeIn .3s ease}
+.search-panel input{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(22,139,255,.4);font:inherit;background:var(--bg);color:var(--text)}
+.sres{display:grid;gap:6px;margin-top:10px}
+.sres button{text-align:start;background:none;border:0;padding:10px;border-radius:8px;color:var(--text)}
+.sres button:hover{background:var(--bg)}
+.sres small{color:var(--muted);display:block}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes bar{to{width:100%}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes lineOn{0%,100%{opacity:.25}40%,70%{opacity:1}}
+@keyframes netNode{0%,100%{opacity:.25}40%,70%{opacity:1}}
+@keyframes ypulse{0%,100%{r:7}50%{r:10}}
+section{display:none;padding-top:24px}
+#refs{scroll-margin-top:110px}
+section.active{display:block;animation:fadeIn .5s ease}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(22,139,255,.35),transparent 45%),linear-gradient(160deg,#071A36,#0b2d5c);color:#fff;border-radius:24px;padding:64px 44px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;margin-bottom:16px;color:#cfe3ff}
+.hero h1{font-size:3.1rem;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{margin:0 0 26px;color:#cfdcf0;font-size:1.1rem;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-y{background:var(--yellow);color:var(--navy);padding:12px 22px;border-radius:12px;font-weight:700;border:0;transition:transform .2s,box-shadow .2s}
+.btn-y:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,196,0,.35)}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:12px 22px;border-radius:12px;font-weight:700}
+.btn-o:hover{background:rgba(255,255,255,.08)}
+.hl{color:var(--yellow)}
+.float{z-index:3;position:absolute;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:.85rem;font-family:ui-monospace,Consolas,monospace;animation:float 6s ease-in-out infinite;pointer-events:none}
+.laptop{background:#0b1f3f;border:2px solid #1b3a6b;border-radius:16px 16px 6px 6px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;min-height:150px}
+.laptop .dots{display:flex;gap:6px;margin-bottom:12px}
+.laptop .dots i{width:9px;height:9px;border-radius:50%;background:#2c4a78}
+.tline{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;color:#7dd3fc;min-height:26px;white-space:pre;margin:6px 0}
+.tline .cur{display:inline-block;width:8px;height:1.1em;background:var(--yellow);vertical-align:-3px;margin-inline-start:2px;animation:blink 1s steps(1) infinite}
+.net{margin-top:14px;background:#0b1f3f;border-radius:14px;padding:10px;border:1px solid #1b3a6b}
+.net line{stroke:#3b82f6;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 6;animation:flow .8s linear infinite,lineOn 9s ease-in-out infinite}
+.net circle.n{fill:#3b82f6;animation:netNode 9s ease-in-out infinite}
+.net circle.y{fill:var(--yellow);animation:ypulse 2.4s ease-in-out infinite}
+
+/* SEÇÕES */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:44px 0 16px}
+h2{font-size:1.7rem;margin:0;color:var(--text)}
+.sub{color:var(--muted);margin:4px 0 0}
+.sec-h button{background:none;border:0;color:var(--blue);font-weight:700}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid rgba(7,26,54,.06);border-radius:18px;padding:22px;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s,opacity .45s,outline-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(22,139,255,.16)}
+.card.clickable{cursor:pointer}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,#e8f2ff,#fff6d6);margin-bottom:14px;transition:transform .4s}
+.ico svg{width:52px;height:52px;display:block;border-radius:14px}
+.card h3{margin:0 0 6px;font-size:1.1rem;color:var(--text)}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.link{color:var(--blue);font-weight:700;text-decoration:none}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#e8f2ff;color:#0b5fbf;margin-bottom:10px}
+.badge.y{background:#fff3c4;color:#8a6100}
+.badge.g{background:#dcfce7;color:#166534}
+.meta{display:flex;gap:14px;color:var(--muted);font-size:.85rem;margin-bottom:10px;flex-wrap:wrap}
+.slot{border:2px dashed #b8c6dc;background:transparent;box-shadow:none}
+
+/* CARROSSEL MINIMALISTA */
+.hbox{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:30px 16px 22px;overflow:hidden;margin-top:22px}
+.stage{position:relative;height:250px}
+.rect{position:absolute;left:50%;top:50%;width:340px;height:210px;margin:-105px 0 0 -170px;border-radius:22px;padding:24px 26px;color:var(--text);display:flex;flex-direction:column;justify-content:center;background:var(--card);border:1px solid rgba(7,26,54,.08);box-shadow:var(--shadow);transition:transform .8s var(--ease),opacity .8s,filter .8s;overflow:hidden;cursor:pointer}
+.rect:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:var(--c)}
+.rect .rnum{color:var(--c);font-size:3.6rem;font-weight:800;line-height:1}
+.rect h3{margin:6px 0 2px;font-size:1.2rem;color:var(--text)}
+.rect p{margin:0 0 8px;color:var(--muted);font-size:.93rem}
+.rect .rx{font-style:normal;font-size:.82rem;font-weight:700;color:var(--c)}
+.rect .rbar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--c)}
+.rect.on .rbar{animation:bar 10s linear forwards}
+.rect.on .rnum{animation:pop .7s var(--ease) both}
+.rect.on h3{animation:rise .6s var(--ease) .1s both}
+.rect.on p{animation:rise .6s var(--ease) .2s both}
+.rect.on{box-shadow:0 26px 60px rgba(7,26,54,.18)}
+.rect:not(.on){filter:saturate(.6);opacity:.6}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--muted);opacity:.4;transition:all .3s}
+.dot.on{opacity:1;background:var(--blue);width:26px;border-radius:6px}
+
+/* ACESSO RÁPIDO COM DETALHES */
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.qcard{position:relative;background:var(--card);border:1px solid rgba(7,26,54,.06);border-radius:18px;padding:22px;box-shadow:var(--shadow);cursor:pointer;transition:transform .45s var(--ease),box-shadow .45s,z-index 0s;z-index:1}
+.qcard:hover,.qcard:focus-visible{transform:translateY(-10px) scale(1.04);box-shadow:0 26px 50px rgba(22,139,255,.28);z-index:5}
+.qmark{position:absolute;top:14px;inset-inline-end:14px;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--navy);display:grid;place-items:center;opacity:0;transform:scale(.5) rotate(-45deg);transition:opacity .35s,transform .45s var(--ease)}
+.qcard:hover .qmark,.qcard:focus-visible .qmark{opacity:1;transform:scale(1) rotate(0)}
+.qcard .ico{transition:transform .5s var(--ease)}
+.qcard:hover .ico{transform:rotate(-10deg) scale(1.15)}
+.qcard h3{margin:0 0 6px}
+.qx{list-style:none;margin:0;padding:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.qx li{color:var(--muted);font-size:.9rem;padding:3px 0;display:flex;gap:8px;align-items:flex-start}
+.qx li:before{content:"▸";color:var(--blue)}
+.qcard:hover .qx,.qcard:focus-visible .qx{max-height:200px;opacity:1;margin-top:10px}
+
+/* CRONOGRAMA (DIAS EXPANSÍVEIS, DUAS COLUNAS POR IDADE) */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:start}
+.day{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:opacity .4s,box-shadow .4s;border:1px solid rgba(7,26,54,.06)}
+.day:hover{box-shadow:0 14px 30px rgba(22,139,255,.16)}
+.day.open{grid-column:1/-1;box-shadow:0 16px 36px rgba(22,139,255,.25)}
+.has-open .day:not(.open){opacity:.4}
+.dhead{display:flex;gap:12px;align-items:center}
+.num{background:var(--yellow);color:var(--navy);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-weight:800;flex:none;transition:transform .5s var(--ease)}
+.day.open .num{transform:scale(1.35)}
+.dbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.dbody>div{overflow:hidden;min-height:0}
+.day.open .dbody{grid-template-rows:1fr}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.col{background:var(--gray);border-radius:14px;padding:14px}
+.col h4{margin:0 0 6px;font-size:.95rem}
+.col.m h4{color:#0b7d4c}
+.col.a h4{color:#a06b00}
+.blk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(7,26,54,.08);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s var(--ease)}
+.day.open .blk{opacity:1;transform:none}
+.bnum{width:24px;height:24px;border-radius:50%;background:var(--card);color:#0b5fbf;display:grid;place-items:center;font-weight:700;font-size:.8rem;flex:none}
+.blk small{color:var(--muted);display:block;font-size:.8rem}
+.turmas{margin-top:18px}
+@media(max-width:600px){.cols{grid-template-columns:1fr}}
+
+/* PROJETOS */
+.proj-wrap{display:flex;gap:20px;align-items:flex-start;margin-bottom:10px}
+.proj-list{flex:1;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));transition:flex .6s var(--ease)}
+.proj-wrap.open .proj-list{flex:0 0 42%;grid-template-columns:1fr}
+.proj-list.has-sel .card:not(.sel){opacity:.35;filter:saturate(.4)}
+.card.sel{transform:translateY(-4px) scale(1.04);outline:3px solid var(--blue);outline-offset:3px;box-shadow:0 22px 46px rgba(22,139,255,.35)}
+.detail{flex:1;display:none;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:28px;position:sticky;top:110px}
+.proj-wrap.open .detail{display:block;animation:slideIn .6s var(--ease)}
+@keyframes slideIn{from{opacity:0;transform:translateX(70px) scale(.96)}to{opacity:1;transform:none}}
+[dir=rtl] .proj-wrap.open .detail{animation-name:slideInRtl}
+@keyframes slideInRtl{from{opacity:0;transform:translateX(-70px) scale(.96)}to{opacity:1;transform:none}}
+.detail .big{width:84px;height:84px;font-size:2.6rem}
+.detail .big svg{width:84px;height:84px;display:block}
+.detail h2{margin:12px 0 8px}
+.detail p{color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tag{background:var(--gray);color:#0b5fbf;padding:4px 10px;border-radius:999px;font-size:.85rem;font-weight:700}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap}
+.dbtn{display:inline-block;margin-top:8px;background:var(--yellow);color:var(--navy);padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.dbtn.alt{background:var(--gray);color:var(--text)}
+.bank{margin-top:16px;display:grid;gap:8px}.bk{display:flex;flex-direction:column;background:var(--gray);border-radius:10px;padding:10px;color:var(--text);text-decoration:none}.bk b{color:var(--blue)}.bk span{color:var(--muted);font-size:.88rem}
+.xbtn{float:inline-end;background:var(--gray);color:var(--text);border:0;width:34px;height:34px;border-radius:50%}
+.prompts{margin-top:16px;display:grid;gap:8px}
+.pr{display:flex;gap:8px;align-items:center;background:var(--gray);border-radius:10px;padding:8px 10px}
+.pr code{flex:1;font-size:.85rem;white-space:normal;color:var(--text);font-family:inherit}
+.cp{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:4px 10px}
+.wide{grid-column:1/-1}
+.stu .dbtns{margin-top:4px}
+.stu .num{background:linear-gradient(135deg,var(--blue),#0b5fbf);color:#fff;border-radius:12px;width:48px;height:48px;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+
+/* BANNER DE PONTOS */
+.community{position:relative;overflow:hidden;margin:56px 0 0;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;height:260px;display:flex;align-items:center;justify-content:center}
+.community canvas{position:absolute;inset:0;width:100%;height:100%}
+.community p{position:relative;font-size:1.5rem;font-weight:700;margin:0;text-align:center;padding:0 20px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.rest{position:fixed;inset:0;z-index:300;background:#000;display:none;cursor:pointer}
+.rest.on{display:block}
+.rest canvas{position:absolute;inset:0;width:100%;height:100%}
+.rest .hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#9fb0cc;font-size:.85rem;letter-spacing:.08em;opacity:.7;z-index:1}
+.community p span{color:var(--yellow);display:block}
+.community p small{display:block;margin-top:12px;font-size:.95rem;font-weight:600;color:#cfdcf0;text-shadow:none}
+#quote{transition:opacity .6s ease,transform .6s ease}
+#quote.out{opacity:0;transform:translateY(8px)}
+
+footer{margin-top:auto;background:var(--navy);color:#c9d6ea;padding:14px 20px;text-align:center;font-size:.9rem;position:relative;z-index:1}
+footer b{color:#fff}
+footer br{display:none}
+footer button{background:none;border:0;color:var(--yellow);font-weight:700;margin:0 6px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:40px 24px}
+  .hero h1{font-size:2.3rem}
+  nav{display:none}
+  .menu{display:grid}
+  header.open nav{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:10px 20px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+  .portal{display:none}
+}
+@media(max-width:600px){
+  .lang button{padding:4px 6px}
+  .rect{width:270px;height:200px;margin:-100px 0 0 -135px}
+  .stage{height:240px}
+  .proj-wrap{flex-direction:column}
+  .proj-wrap.open .proj-list{flex:none;grid-template-columns:1fr 1fr}
+  .detail{position:static;width:100%}
+  .float{display:none}
+  .community p{font-size:1.15rem}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}#matrix{display:none}}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="rest" id="rest"><canvas id="restCv"></canvas><div class="hint">Move the mouse or press a key to return</div></div>
+
+<header>
+  <div class="bar">
+    <div class="logo" data-go="home"><span class="mark">&lt;/&gt;</span><span>CodeLab</span></div>
+    <nav id="nav">
+      <button data-tab="home" class="active" data-i18n="nav_home"></button>
+      <button data-tab="resources" data-i18n="nav_resources"></button>
+      <button data-tab="projects" data-i18n="nav_projects"></button>
+      <button data-tab="schedule" data-i18n="nav_schedule"></button>
+      <button data-tab="news" data-i18n="nav_news"></button>
+    </nav>
+    <button class="iconbtn" id="searchBtn" aria-label="search">🔍</button>
+    <button class="portal" data-tab="students" data-i18n="nav_portal"></button>
+    <button class="iconbtn" id="themeBtn" title="Tema"></button>
+    <div class="lang" id="lang">
+      <button data-lang="pt">PT</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="ar">عربي</button>
+    </div>
+    <button class="iconbtn menu" id="menuBtn" aria-label="menu">☰</button>
+  </div>
+  <div class="search">
+    <div class="search-panel" id="searchPanel">
+      <input id="searchInput" type="search" autocomplete="off">
+      <div class="sres" id="searchResults"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home" class="active">
+    <div class="hero">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow"></span>
+        <h1 id="h1"></h1>
+        <p data-i18n="hero_sub"></p>
+        <div class="btns">
+          <button class="btn-y" data-go="schedule" data-i18n="btn_start"></button>
+          <button class="btn-o" data-go="projects" data-i18n="btn_browse"></button>
+        </div>
+      </div>
+      <div style="position:relative">
+        <span class="float" style="top:-8px;left:4%">code</span>
+        <span class="float" style="top:30%;right:-2%;animation-delay:-2s">JavaScript</span>
+        <span class="float" style="bottom:4%;left:-2%;animation-delay:-4s">&lt;/&gt; HTML</span>
+        <div class="laptop">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="tline"></div>
+          <div class="tline"></div>
+          <div class="tline"></div>
+          <div class="tline"></div>
+        </div>
+        <div class="net">
+          <svg viewBox="0 0 300 120" width="100%" aria-hidden="true">
+            <line x1="270" y1="70" x2="190" y2="50" style="animation-delay:0s,0s"/>
+            <line x1="270" y1="70" x2="190" y2="90" style="animation-delay:0s,.6s"/>
+            <line x1="190" y1="50" x2="110" y2="20" style="animation-delay:0s,1.3s"/>
+            <line x1="190" y1="50" x2="110" y2="60" style="animation-delay:0s,1.6s"/>
+            <line x1="190" y1="90" x2="110" y2="60" style="animation-delay:0s,2.2s"/>
+            <line x1="190" y1="90" x2="110" y2="100" style="animation-delay:0s,2.5s"/>
+            <line x1="110" y1="20" x2="30" y2="30" style="animation-delay:0s,3.2s"/>
+            <line x1="110" y1="100" x2="30" y2="90" style="animation-delay:0s,3.5s"/>
+            <circle class="n" style="animation-delay:.6s" cx="190" cy="90" r="6"/>
+            <circle class="n" style="animation-delay:1.3s" cx="190" cy="50" r="6"/>
+            <circle class="n" style="animation-delay:1.6s" cx="110" cy="60" r="6"/>
+            <circle class="n" style="animation-delay:2.5s" cx="110" cy="100" r="6"/>
+            <circle class="n" style="animation-delay:1.3s" cx="110" cy="20" r="6"/>
+            <circle class="n" style="animation-delay:3.2s" cx="30" cy="30" r="6"/>
+            <circle class="n" style="animation-delay:3.5s" cx="30" cy="90" r="6"/>
+            <circle class="y" cx="270" cy="70" r="7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="hbox reveal" id="carousel">
+      <div class="stage" id="stage"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="sec-h"><div><h2 data-i18n="quick_title"></h2></div></div>
+    <div class="quick" id="quick"></div>
+
+    <div class="sec-h"><div><h2 data-i18n="schedule_title"></h2><p class="sub" data-i18n="schedule_sub"></p></div><button data-go="schedule" data-i18n="see_all"></button></div>
+    <div class="days" id="homeDays"></div>
+
+    <div class="sec-h"><div><h2 data-i18n="news_title"></h2><p class="sub" data-i18n="news_sub"></p></div><button data-go="news" data-i18n="see_all"></button></div>
+    <div class="g" id="newsHome"></div>
+
+    <div class="community reveal">
+      <canvas id="dots-canvas"></canvas>
+      <p id="quote"></p>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="sec-h"><div><h2 data-i18n="resources_title"></h2><p class="sub" data-i18n="resources_sub"></p></div></div>
+    <div class="g" id="promptList"></div>
+    <div class="sec-h" id="refs"><div><h2 data-i18n="ai_title"></h2><p class="sub" data-i18n="ai_sub"></p></div></div>
+    <div class="g" id="refList"></div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-h"><div><h2 data-i18n="projects_title"></h2><p class="sub" data-i18n="projects_sub"></p></div></div>
+    <div class="proj-wrap" id="projWrap">
+      <div class="proj-list" id="projectGrid"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </section>
+
+  <section id="students">
+    <div class="sec-h"><div><h2 data-i18n="students_title"></h2><p class="sub" data-i18n="students_sub"></p></div></div>
+    <div class="g" id="studentGrid"></div>
+  </section>
+
+  <section id="schedule">
+    <div class="sec-h"><div><h2 data-i18n="schedule_title"></h2><p class="sub" data-i18n="schedule_sub"></p></div></div>
+    <div class="days" id="dayList"></div>
+  </section>
+
+  <section id="news">
+    <div class="sec-h"><div><h2 data-i18n="news_title"></h2><p class="sub" data-i18n="news_sub"></p></div></div>
+    <div class="g" id="newsList"></div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-h"><div><h2 data-i18n="contact_title"></h2><p class="sub" data-i18n="contact_text"></p></div></div>
+    <div class="g">
+      <div class="card clickable" data-href="https://github.com/Vibe-Coding-Course"><div class="ico">🐙</div><h3 data-i18n="github_label"></h3><span class="link">github.com/Vibe-Coding-Course →</span></div>
+      <div class="card clickable" data-href="https://github.com/ez3qiel"><div class="ico">👤</div><h3 data-i18n="profile_label"></h3><span class="link">github.com/ez3qiel →</span></div>
+      <div class="card"><div class="ico">✉️</div><h3 data-i18n="email_label"></h3><a class="link" href="mailto:seu-email@exemplo.com">seu-email@exemplo.com</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>CodeLab</b> · <span data-i18n="footer"></span><br>
+  <button data-tab="contact" data-i18n="nav_contact"></button>
+</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO (o host edita aqui) ===== */
+const ORG = "Vibe-Coding-Course";
+const STUDENT_COUNT = 16;
+
+const ICON_GUESS = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b0b2b"/>
+  <rect x="4" y="27" width="10" height="10" rx="2" fill="#538d4e"/><text x="9" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">G</text>
+  <rect x="15" y="27" width="10" height="10" rx="2" fill="#b59f3b"/><text x="20" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">U</text>
+  <rect x="26" y="27" width="10" height="10" rx="2" fill="#3a3a5c"/><text x="31" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">E</text>
+  <rect x="37" y="27" width="10" height="10" rx="2" fill="#538d4e"/><text x="42" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">S</text>
+  <rect x="48" y="27" width="10" height="10" rx="2" fill="#b59f3b"/><text x="53" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">S</text></svg>`;
+
+const ICON_GITHUB_PAGE = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1e2327"/>
+  <path d="M18 15h22a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H18z" fill="none" stroke="#e6edf3" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18 15v34" stroke="#e6edf3" stroke-width="3"/>
+  <path d="M26 26h12M26 33h9" stroke="#8b949e" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="46" cy="46" r="8" fill="#3fb950"/>
+  <path d="M42.5 46l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Banco de imagens para jogos e sites (links para fontes gratuitas; confira a licença de cada imagem)
+const BANK = [
+  { n: "Unsplash", href: "https://unsplash.com", d: { pt: "Fotos gratuitas de alta qualidade para sites e apresentações.", en: "Free high-quality photos for websites and presentations.", ar: "صور مجانية عالية الجودة للمواقع والعروض." } },
+  { n: "Pixabay", href: "https://pixabay.com", d: { pt: "Imagens, ilustrações e vetores livres de direitos.", en: "Royalty-free images, illustrations and vectors.", ar: "صور ورسوم ومتجهات مجانية بدون حقوق." } },
+  { n: "Kenney", href: "https://kenney.nl/assets", d: { pt: "Sprites e sons gratuitos para jogos 2D e 3D.", en: "Free sprites and sounds for 2D and 3D games.", ar: "صور ثنائية الأبعاد وأصوات مجانية للألعاب." } },
+  { n: "OpenGameArt", href: "https://opengameart.org", d: { pt: "Arte e áudio para jogos, com licenças variadas.", en: "Art and audio for games, under various licenses.", ar: "موارد فنية وصوتية للألعاب بتراخيص متنوعة." } },
+  { n: "SVG Repo", href: "https://www.svgrepo.com", d: { pt: "Ícones e ilustrações SVG para sites e apps.", en: "SVG icons and illustrations for sites and apps.", ar: "أيقونات ورسوم SVG للمواقع والتطبيقات." } }
+];
+
+// Projetos já criados e publicados no GitHub
+const PROJECTS = [
+  { icon: ICON_GUESS, repo: "https://github.com/Vibe-Coding-Course/Guess-the-Word", site: "https://ez3qiel.github.io/Guess-the-Word_Multiplayer/",
+    t: { pt: "Guess-the-word", en: "Guess-the-word", ar: "خمّن الكلمة" },
+    d: { pt: "Adivinhe a palavra sozinho ou em salas multiplayer.", en: "Guess the word solo or in multiplayer rooms.", ar: "خمّن الكلمة وحدك أو في غرف متعددة اللاعبين." },
+    long: { pt: "Jogo de adivinhar palavras de 5 letras, no modo solo ou multiplayer com salas, código de entrada, pódio e escolha de 5 a 20 palavras. Criado com o Claude.", en: "A 5-letter word guessing game, solo or multiplayer with rooms, room codes, a podium and a choice of 5 to 20 words. Built with Claude.", ar: "لعبة تخمين كلمات من 5 أحرف، وضع فردي أو متعدد اللاعبين مع غرف ورموز دخول وترتيب نهائي واختيار من 5 إلى 20 كلمة. صُنعت بمساعدة Claude." },
+    tags: ["Claude", "HTML", "Multiplayer"] },
+  { icon: "🎨", keep: true, repo: "https://github.com/Vibe-Coding-Course",
+    t: { pt: "Galeria de arte", en: "Art gallery", ar: "معرض فني" },
+    d: { pt: "Uma página com desenhos e animações.", en: "A page with drawings and animations.", ar: "صفحة تضم رسومات ورسوماً متحركة." },
+    long: { pt: "Uma página com desenhos feitos em código e animações ao passar o mouse. Ensina HTML, CSS e como combinar cores.", en: "A page with drawings made in code and hover animations. It teaches HTML, CSS and how to combine colors.", ar: "صفحة تضم رسومات مصنوعة بالكود وحركات عند مرور المؤشر. تعلّم HTML وCSS وكيفية مزج الألوان." },
+    prompts: {
+      pt: ["Crie uma galeria de arte em uma única página HTML com 6 desenhos feitos com SVG", "Adicione animação suave ao passar o mouse sobre cada obra", "Crie uma paleta de cores em tons pastel e aplique em todo o site", "Deixe a página responsiva para celular e computador"],
+      en: ["Create a single HTML page art gallery with 6 drawings made with SVG", "Add a smooth animation when hovering over each artwork", "Create a pastel color palette and apply it across the whole page", "Make the page responsive for phones and computers"],
+      ar: ["أنشئ معرض فن في صفحة HTML واحدة يضم 6 رسومات بصيغة SVG", "أضف حركة ناعمة عند مرور المؤشر على كل لوحة", "أنشئ لوحة ألوان pastel وطبقها على الصفحة كاملة", "اجعل الصفحة متجاوبة مع الهاتف والحاسوب"] },
+    bank: BANK, tags: ["HTML", "CSS", "GitHub"] },
+  { icon: ICON_GITHUB_PAGE, keep: true, repo: "https://github.com/orgs/Vibe-Coding-Course/repositories",
+    t: { pt: "GitHub Page", en: "GitHub Page", ar: "صفحة GitHub" },
+    d: { pt: "Uma página pessoal publicada online.", en: "A personal page published online.", ar: "صفحة شخصية منشورة على الإنترنت." },
+    long: { pt: "Uma página pessoal com apresentação, foto e contatos, publicada online a partir do GitHub.", en: "A personal page with an introduction, photo and contacts, published online from GitHub.", ar: "صفحة شخصية تتضمن تعريفاً وصورة وجهات اتصال، منشورة على الإنترنت من خلال GitHub." },
+    tags: ["HTML", "GitHub Pages"] }
+];
+
+// Prompts genéricos para criar projetos
+const PROMPTS_OLD = [
+  { pt: "Crie um plano de projeto em etapas simples para [ideia], com objetivo, funcionalidades e entregas.", en: "Create a step-by-step project plan for [idea], with goal, features and deliverables.", ar: "أنشئ خطة مشروع خطوة بخطوة لـ [الفكرة] تتضمن الهدف والميزات والمخرجات." },
+  { pt: "Explique este código linha por linha, em linguagem simples para iniciantes: [cole o código]", en: "Explain this code line by line in simple language for beginners: [paste code]", ar: "اشرح هذا الكود سطراً بسطر بلغة بسيطة للمبتدئين: [الصق الكود]" },
+  { pt: "Me ajude a achar o erro neste código. Explique a causa antes de corrigir: [cole o código e a mensagem de erro]", en: "Help me find the bug in this code. Explain the cause before fixing it: [paste code and error]", ar: "ساعدني في إيجاد الخطأ في هذا الكود. اشرح السبب قبل التصحيح: [الصق الكود ورسالة الخطأ]" },
+  { pt: "Crie uma página HTML simples com título, botão e texto, com CSS moderno e responsivo", en: "Create a simple HTML page with a title, a button and text, using modern responsive CSS", ar: "أنشئ صفحة HTML بسيطة تضم عنواناً وزراً ونصاً، مع CSS حديث ومتجاوب" },
+  { pt: "Transforme esta ideia em tarefas pequenas que eu consiga concluir em uma aula de 1 hora: [ideia]", en: "Turn this idea into small tasks I can finish in a 1-hour class: [idea]", ar: "حوّل هذه الفكرة إلى مهام صغيرة أستطيع إنجازها في حصة مدتها ساعة: [الفكرة]" },
+  { pt: "Revise meu projeto e sugira 3 melhorias de organização, legibilidade e visual, sem reescrever tudo", en: "Review my project and suggest 3 improvements in organization, readability and design, without rewriting everything", ar: "راجع مشروعي واقترح 3 تحسينات في التنظيم والوضوح والشكل دون إعادة كتابة كل شيء" }
+];
+
+// Prompts genéricos para sites, jogos e aplicativos para celular
+const PROMPTS = [
+  { pt: "Crie uma página de apresentação responsiva para [tema], com menu, seção de destaques e formulário de contato", en: "Create a responsive landing page for [topic], with a menu, highlights section and contact form", ar: "أنشئ صفحة تعريفية متجاوبة عن [الموضوع] تضم قائمة وقسم مميزات ونموذج تواصل" },
+  { pt: "Crie um jogo simples de [tipo de jogo] em HTML, CSS e JavaScript, com pontuação, reinício e níveis de dificuldade", en: "Create a simple [type] game in HTML, CSS and JavaScript, with score, restart and difficulty levels", ar: "أنشئ لعبة بسيطة من نوع [نوع اللعبة] باستخدام HTML وCSS وJavaScript، مع النقاط وإعادة البدء ومستويات الصعوبة" },
+  { pt: "Crie um aplicativo para celular de [ideia] com telas de início, lista e detalhes, pensado para tela pequena", en: "Create a mobile app for [idea] with home, list and detail screens, designed for small screens", ar: "أنشئ تطبيقاً للهاتف لـ [الفكرة] يضم شاشات رئيسية وقائمة وتفاصيل، مصمماً للشاشات الصغيرة" },
+  { pt: "Monte um layout com cabeçalho, grade de cards e rodapé usando CSS Grid e Flexbox, com modo claro e escuro", en: "Build a layout with header, card grid and footer using CSS Grid and Flexbox, with light and dark mode", ar: "ابنِ تخطيطاً يضم رأساً وشبكة بطاقات وتذييلاً باستخدام CSS Grid وFlexbox، مع الوضع الفاتح والداكن" },
+  { pt: "Adicione ao meu projeto animações suaves ao passar o mouse e ao rolar a página, sem deixar o site pesado", en: "Add smooth hover and scroll animations to my project without making the site heavy", ar: "أضف إلى مشروعي حركات ناعمة عند مرور المؤشر والتمرير دون إثقال الموقع" },
+  { pt: "Crie um sistema de pontuação e ranking salvo no navegador para o meu jogo, explicando cada parte do código", en: "Create a score and ranking system saved in the browser for my game, explaining each part of the code", ar: "أنشئ نظام نقاط وترتيب يُحفظ في المتصفح للعبتي، مع شرح كل جزء من الكود" }
+];
+
+// Referências de IA e documentação oficial
+const REFS = [
+  { ico: "🧠", href: "https://claude.ai", t: { pt: "Claude", en: "Claude", ar: "Claude" },
+    d: { pt: "Assistente de IA para criar e revisar código.", en: "AI assistant for creating and reviewing code.", ar: "مساعد ذكاء اصطناعي لإنشاء الكود ومراجعته." } },
+  { ico: "📘", href: "https://docs.claude.com", t: { pt: "Documentação do Claude", en: "Claude documentation", ar: "توثيق Claude" },
+    d: { pt: "Guias oficiais de uso e boas práticas.", en: "Official usage guides and best practices.", ar: "أدلة الاستخدام الرسمية وأفضل الممارسات." } },
+  { ico: "🐙", href: "https://docs.github.com", t: { pt: "Documentação do GitHub", en: "GitHub Docs", ar: "توثيق GitHub" },
+    d: { pt: "Repositórios, Git e colaboração.", en: "Repositories, Git and collaboration.", ar: "المستودعات وGit والتعاون." } },
+  { ico: "🌐", href: "https://docs.github.com/pages", t: { pt: "GitHub Pages", en: "GitHub Pages", ar: "GitHub Pages" },
+    d: { pt: "Como publicar um site direto do repositório.", en: "How to publish a site directly from a repository.", ar: "كيفية نشر موقع مباشرة من المستودع." } },
+  { ico: "💬", href: "https://chatgpt.com", t: { pt: "ChatGPT", en: "ChatGPT", ar: "ChatGPT" },
+    d: { pt: "Assistente de IA da OpenAI para conversar, criar e revisar código.", en: "OpenAI's AI assistant for chatting, creating and reviewing code.", ar: "مساعد الذكاء الاصطناعي من OpenAI للحوار وإنشاء الكود ومراجعته." } },
+  { ico: "⚙️", href: "https://openai.com/codex/", t: { pt: "OpenAI Codex", en: "OpenAI Codex", ar: "OpenAI Codex" },
+    d: { pt: "Agente de programação da OpenAI para escrever e corrigir código.", en: "OpenAI's coding agent for writing and fixing code.", ar: "وكيل برمجة من OpenAI لكتابة الكود وإصلاحه." } }
+];
+
+// Acesso rápido: cada item tem detalhes que aparecem ao passar o mouse
+const QUICK = [
+  { ico: "</>", go: "resources", t: { pt: "Recursos de código", en: "Coding Resources", ar: "موارد البرمجة" },
+    x: { pt: ["6 prompts genéricos para criar projetos", "Copie e adapte à sua ideia", "Ideal para planejar e revisar código"],
+         en: ["6 generic prompts to build projects", "Copy and adapt to your idea", "Great for planning and reviewing code"],
+         ar: ["6 أوامر عامة لبناء المشاريع", "انسخ وعدّل وفق فكرتك", "مناسبة للتخطيط ومراجعة الكود"] } },
+  { ico: "🤖", go: "resources", anchor: "refs", t: { pt: "Ferramentas e guias de IA", en: "AI Tools & Guides", ar: "أدوات وأدلة الذكاء الاصطناعي" },
+    x: { pt: ["Documentação oficial do Claude e do GitHub", "Guias de GitHub Pages, MDN e Python", "Referências para estudar sozinho"],
+         en: ["Official Claude and GitHub documentation", "GitHub Pages, MDN and Python guides", "References to study on your own"],
+         ar: ["توثيق Claude وGitHub الرسمي", "أدلة GitHub Pages وMDN وPython", "مراجع للدراسة الذاتية"] } },
+  { ico: "🚀", go: "projects", t: { pt: "Projetos", en: "Projects", ar: "المشاريع" },
+    x: { pt: ["Guess-the-word, galeria e GitHub Page", "Prompts prontos em cada projeto", "Todo o código publicado no GitHub"],
+         en: ["Guess-the-word, gallery and GitHub Page", "Ready prompts in each project", "All code published on GitHub"],
+         ar: ["Guess-the-word والمعرض وGitHub Page", "أوامر جاهزة في كل مشروع", "كل الكود منشور على GitHub"] } },
+  { ico: "🗓️", go: "schedule", t: { pt: "Cronograma", en: "Training Schedule", ar: "جدول التدريب" },
+    x: { pt: ["4 dias de curso", "Turmas da manhã e da tarde", "Atividades separadas por idade"],
+         en: ["4 course days", "Morning and afternoon classes", "Activities split by age group"],
+         ar: ["4 أيام تدريبية", "فصول الصباح والمساء", "أنشطة مقسمة حسب الفئة العمرية"] } }
+];
+
+// Cronograma: 4 dias, com atividades separadas por faixa etária (manhã 8–10 e tarde 11–14)
+const DAYS = [
+  { t: { pt: "Fundamentos e primeiro projeto", en: "Basics and first project", ar: "الأساسيات والمشروع الأول" },
+    m: { pt: ["Conversa inicial com o Claude", "Primeiros comandos e ideias", "Protótipo simples para mostrar"], en: ["First chat with Claude", "First prompts and ideas", "A simple prototype to show"], ar: ["أول حديث مع Claude", "أوامر أولى وأفكار", "نموذج بسيط للعرض"] },
+    a: { pt: ["Objetivos do curso e ferramentas", "Planejar um projeto com prompts estruturados", "Primeiro protótipo e apresentação"], en: ["Course goals and tools", "Plan a project with structured prompts", "First prototype and presentation"], ar: ["أهداف الدورة والأدوات", "تخطيط مشروع بأوامر منظمة", "النموذج الأول والعرض"] } },
+  { t: { pt: "Criando com a IA", en: "Creating with AI", ar: "الإبداع مع الذكاء الاصطناعي" },
+    m: { pt: ["Revisão do dia anterior", "Melhorar a página com prompts", "Corrigir erros com ajuda"], en: ["Review of the previous day", "Improve the page with prompts", "Fix errors with help"], ar: ["مراجعة اليوم السابق", "تحسين الصفحة بالأوامر", "إصلاح الأخطاء بالمساعدة"] },
+    a: { pt: ["Revisão e metas do dia", "Criar funcionalidades com prompts", "Testar, depurar e salvar versões"], en: ["Review and goals for the day", "Build features with prompts", "Test, debug and save versions"], ar: ["مراجعة وأهداف اليوم", "بناء الميزات بالأوامر", "الاختبار والتصحيح وحفظ النسخ"] } },
+  { t: { pt: "Projetos em equipe", en: "Team projects", ar: "مشاريع جماعية" },
+    m: { pt: ["Formar equipes pequenas", "Dividir tarefas simples", "Mostrar o avanço à turma"], en: ["Form small teams", "Split simple tasks", "Show progress to the class"], ar: ["تكوين فرق صغيرة", "تقسيم مهام بسيطة", "عرض التقدم على الفصل"] },
+    a: { pt: ["Definir papéis em cada equipe", "Desenvolver em grupo com revisão", "Receber feedback e ajustar"], en: ["Define roles in each team", "Develop in groups with reviews", "Get feedback and adjust"], ar: ["تحديد الأدوار في كل فريق", "التطوير الجماعي مع المراجعة", "استلام الملاحظات والتعديل"] } },
+  { t: { pt: "Publicando no GitHub", en: "Publishing on GitHub", ar: "النشر على GitHub" },
+    m: { pt: ["Criar o repositório", "Enviar os arquivos do projeto", "Publicar a página online"], en: ["Create the repository", "Upload the project files", "Publish the page online"], ar: ["إنشاء المستودع", "رفع ملفات المشروع", "نشر الصفحة على الإنترنت"] },
+    a: { pt: ["Organizar README e estrutura", "Publicar com GitHub Pages", "Apresentação final e entrega"], en: ["Organize README and structure", "Publish with GitHub Pages", "Final presentation and wrap-up"], ar: ["تنظيم README والبنية", "النشر عبر GitHub Pages", "العرض النهائي والتسليم"] } }
+];
+
+// Novidades de exemplo (quando o site não consegue consultar o GitHub, como na visualização do Claude)
+const NEWS_SEED = [
+  { cat: { pt: "Projetos", en: "Projects", ar: "مشاريع" }, t: { pt: "Guess-the-word publicado", en: "Guess-the-word published", ar: "نُشر Guess-the-word" },
+    d: { pt: "Jogo de adivinhar palavras já disponível online.", en: "Word guessing game now available online.", ar: "لعبة تخمين الكلمات متاحة الآن على الإنترنت." },
+    href: "https://github.com/Vibe-Coding-Course/Guess-the-Word" },
+  { cat: { pt: "Recursos", en: "Resources", ar: "موارد" }, t: { pt: "Prompts genéricos para projetos", en: "Generic prompts for projects", ar: "أوامر عامة للمشاريع" },
+    d: { pt: "Modelos prontos para planejar e revisar seus projetos.", en: "Ready templates to plan and review your projects.", ar: "قوالب جاهزة لتخطيط مشاريعك ومراجعتها." },
+    go: "resources" },
+  { cat: { pt: "Alunos", en: "Students", ar: "طلاب" }, t: { pt: "Repositórios dos alunos", en: "Student repositories", ar: "مستودعات الطلاب" },
+    d: { pt: "16 repositórios disponíveis na organização.", en: "16 repositories available in the organization.", ar: "16 مستودعاً متاحاً في المؤسسة." },
+    href: "https://github.com/orgs/Vibe-Coding-Course/repositories" }
+];
+
+/* ===== TEXTOS ===== */
+const T = {
+  pt: { brand: "CodeLab", eyebrow: "Curso Vibe Coding", h1a: "Desenvolva habilidades.", h1b: "Molde o futuro.", hl: "futuro",
+        hero_sub: "Aprenda programação, explore o poder da IA e transforme ideias em soluções reais.", btn_start: "Começar agora", btn_browse: "Ver projetos",
+        nav_home: "Início", nav_resources: "Recursos", nav_projects: "Projetos", nav_schedule: "Cronograma", nav_news: "Novidades", nav_portal: "Portal do aluno", nav_students: "Portal do aluno", nav_contact: "Contato",
+        search_ph: "Buscar projetos, alunos, dias…", no_results: "Nada encontrado.",
+        quick_title: "Acesso rápido", see_all: "Ver tudo", news_title: "Últimas novidades", news_sub: "Atualizado automaticamente com o que é criado ou publicado no GitHub.",
+        news_empty: "Nenhuma novidade no momento.", new_repo: "Novo repositório", updated_repo: "Atualizado",
+        resources_title: "Recursos de código", resources_sub: "Prompts genéricos para ajudar na criação dos seus projetos.", ai_title: "Ferramentas e guias de IA", ai_sub: "Referências oficiais para consultar e aprender.",
+        projects_title: "Projetos publicados", projects_sub: "Projetos já criados e publicados no GitHub. Clique para ver os detalhes.", open_repo: "Abrir no GitHub", about: "Ver detalhes", play: "Jogar agora", ready: "Prompts prontos", copy: "Copiar",
+        students_title: "Portal do aluno", students_sub: "Repositório de cada aluno, com link direto para o GitHub.", student: "Aluno",
+        schedule_title: "Cronograma do curso", schedule_sub: "Clique em um dia para ver as atividades de cada turma.", day: "Dia", age_m: "Manhã · 8 a 10 anos", age_a: "Tarde · 11 a 14 anos",
+        stat_days: "dias de curso", stat_classes: "turmas por dia", stat_projects: "projetos publicados", stat_ages: "faixa etária", stat_students: "alunos com repositório", stat_tools: "ferramentas principais", stat_news: "novidades no site",
+        cap_days: "Do primeiro projeto à publicação", cap_classes: "Uma turma pela manhã e outra à tarde", cap_projects: "Todos publicados no GitHub", cap_ages: "Atividades separadas por idade",
+        cap_students: "Todos publicados na organização", cap_tools: "Claude, GitHub e HTML", cap_news: "Atualizado a partir do GitHub", go_to: "Ir para",
+        quote: "Cada linha de código é mais um passo. <span>Continue estudando!</span>",
+        contact_title: "Fale comigo", contact_text: "Quer participar ou tirar dúvidas? Entre em contato.", github_label: "Organização no GitHub", profile_label: "Meu perfil no GitHub", email_label: "E-mail",
+        footer: "Feito com Claude e GitHub · © CodeLab", date_locale: "pt-BR" },
+  en: { brand: "CodeLab", eyebrow: "Vibe Coding Course", h1a: "Build Skills.", h1b: "Shape the Future.", hl: "Future",
+        hero_sub: "Learn programming, explore the power of AI and turn ideas into real solutions.", btn_start: "Start Learning", btn_browse: "See projects",
+        nav_home: "Home", nav_resources: "Resources", nav_projects: "Projects", nav_schedule: "Schedule", nav_news: "News", nav_portal: "Student Portal", nav_students: "Student Portal", nav_contact: "Contact",
+        search_ph: "Search projects, students, days…", no_results: "Nothing found.",
+        quick_title: "Quick access", see_all: "See all", news_title: "Latest news", news_sub: "Updated automatically with what is created or published on GitHub.",
+        news_empty: "No news right now.", new_repo: "New repository", updated_repo: "Updated",
+        resources_title: "Coding resources", resources_sub: "Generic prompts to help you create your projects.", ai_title: "AI tools & guides", ai_sub: "Official references to consult and learn from.",
+        projects_title: "Published projects", projects_sub: "Projects already created and published on GitHub. Click to see details.", open_repo: "Open on GitHub", about: "See details", play: "Play now", ready: "Ready-to-use prompts", copy: "Copy",
+        students_title: "Student Portal", students_sub: "Each student's repository, with a direct link to GitHub.", student: "Student",
+        schedule_title: "Course schedule", schedule_sub: "Click a day to see the activities for each group.", day: "Day", age_m: "Morning · ages 8 to 10", age_a: "Afternoon · ages 11 to 14",
+        stat_days: "course days", stat_classes: "classes per day", stat_projects: "published projects", stat_ages: "age range", stat_students: "students with a repository", stat_tools: "main tools", stat_news: "site updates",
+        cap_days: "From the first project to publishing", cap_classes: "One class in the morning and one in the afternoon", cap_projects: "All published on GitHub", cap_ages: "Activities split by age",
+        cap_students: "All published in the organization", cap_tools: "Claude, GitHub and HTML", cap_news: "Updated from GitHub", go_to: "Go to",
+        quote: "Every line of code is one more step. <span>Keep studying!</span>",
+        contact_title: "Get in touch", contact_text: "Want to join or have questions? Contact me.", github_label: "GitHub organization", profile_label: "My GitHub profile", email_label: "E-mail",
+        footer: "Made with Claude and GitHub · © CodeLab", date_locale: "en-US" },
+  ar: { brand: "CodeLab", eyebrow: "دورة Vibe Coding", h1a: "طوّر مهاراتك.", h1b: "صنع المستقبل.", hl: "المستقبل",
+        hero_sub: "تعلّم البرمجة، واكتشف قوة الذكاء الاصطناعي، وحوّل أفكارك إلى حلول حقيقية.", btn_start: "ابدأ التعلم", btn_browse: "عرض المشاريع",
+        nav_home: "الرئيسية", nav_resources: "الموارد", nav_projects: "المشاريع", nav_schedule: "الجدول", nav_news: "الأخبار", nav_portal: "بوابة الطالب", nav_students: "بوابة الطالب", nav_contact: "التواصل",
+        search_ph: "ابحث عن المشاريع والطلاب والأيام…", no_results: "لا توجد نتائج.",
+        quick_title: "وصول سريع", see_all: "عرض الكل", news_title: "آخر الأخبار", news_sub: "يتحدّث تلقائياً مع كل ما يُنشأ أو يُنشر على GitHub.",
+        news_empty: "لا توجد أخبار حالياً.", new_repo: "مستودع جديد", updated_repo: "تم التحديث",
+        resources_title: "موارد البرمجة", resources_sub: "أوامر عامة تساعدك على إنشاء مشاريعك.", ai_title: "أدوات وأدلة الذكاء الاصطناعي", ai_sub: "مراجع رسمية للاطلاع والتعلم.",
+        projects_title: "المشاريع المنشورة", projects_sub: "مشاريع أُنشئت ونُشرت على GitHub. اضغط لعرض التفاصيل.", open_repo: "فتح في GitHub", about: "عرض التفاصيل", play: "العب الآن", ready: "أوامر جاهزة", copy: "نسخ",
+        students_title: "بوابة الطالب", students_sub: "مستودع كل طالب، مع رابط مباشر إلى GitHub.", student: "طالب",
+        schedule_title: "جدول الدورة", schedule_sub: "اضغط على يوم لعرض الأنشطة لكل فئة.", day: "اليوم", age_m: "الصباح · من 8 إلى 10 سنوات", age_a: "المساء · من 11 إلى 14 سنة",
+        stat_days: "أيام الدورة", stat_classes: "فصول يومياً", stat_projects: "مشاريع منشورة", stat_ages: "الفئة العمرية", stat_students: "طلاب لديهم مستودع", stat_tools: "أدوات رئيسية", stat_news: "تحديثات الموقع",
+        cap_days: "من أول مشروع حتى النشر", cap_classes: "فصل في الصباح وآخر في المساء", cap_projects: "جميعها منشورة على GitHub", cap_ages: "أنشطة مقسمة حسب الفئة العمرية",
+        cap_students: "جميعها منشورة في المؤسسة", cap_tools: "Claude وGitHub وHTML", cap_news: "يتحدّث من GitHub", go_to: "انتقل إلى",
+        quote: "كل سطر برمجي خطوة جديدة. <span>واصل التعلم!</span>",
+        contact_title: "تواصل معي", contact_text: "هل ترغب في المشاركة أو لديك أسئلة؟ تواصل معي.", github_label: "مؤسسة GitHub", profile_label: "ملفي الشخصي على GitHub", email_label: "البريد الإلكتروني",
+        footer: "صُنع باستخدام Claude وGitHub · © CodeLab", date_locale: "ar-EG" }
+};
+
+let current = "en", dark = false, dirSign = 1, si = 0, slideTimer = null;
+const sel = { projects: null };
+const openDay = { schedule: null, home: null };
+let liveNews = null;
+let liveProjects = null;
+const SLIDE_MS = 10000;
+
+/* ---------- Navegação ---------- */
+function showTab(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === id));
+  document.querySelectorAll("nav button, .portal").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  document.querySelector("header").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(observeAll, 50);
+}
+
+/* ---------- Acesso rápido ---------- */
+function quickCard(i, lang) {
+  const q = QUICK[i];
+  return `<div class="qcard reveal" tabindex="0" data-go="${q.go}" ${q.anchor ? `data-anchor="${q.anchor}"` : ""}>
+    <span class="qmark"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div class="ico">${q.ico}</div><h3>${q.t[lang]}</h3>
+    <ul class="qx">${q.x[lang].map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------- Projetos ---------- */
+function projCard(i, lang, delay) {
+  const p = projectList()[i];
+  return `<div class="card reveal clickable ${sel.projects === i ? "sel" : ""}" data-idx="${i}" style="transition-delay:${delay}ms">
+    <div class="ico">${p.icon}</div><h3>${p.t[lang]}</h3><p>${p.d[lang]}</p><span class="link">${T[lang].about} →</span></div>`;
+}
+
+function paintDetail(lang) {
+  const wrap = document.getElementById("projWrap"), det = document.getElementById("detail");
+  wrap.querySelector(".proj-list").classList.toggle("has-sel", sel.projects !== null);
+  if (sel.projects === null) { wrap.classList.remove("open"); det.innerHTML = ""; return; }
+  const p = projectList()[sel.projects];
+  wrap.classList.add("open");
+  det.innerHTML = `
+    <button class="xbtn" data-close="1" aria-label="close">✕</button>
+    <div class="ico big">${p.icon}</div>
+    <h2>${p.t[lang]}</h2>
+    <p>${p.long[lang]}</p>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+    <div class="dbtns">
+      ${p.site ? `<a class="dbtn" href="${p.site}">▶ ${T[lang].play}</a>` : ""}
+      <a class="dbtn alt" href="${p.repo}">${T[lang].open_repo} →</a>
+    </div>
+    ${p.bank ? `<div class="bank"><strong>${({ pt: "Banco de imagens", en: "Image bank", ar: "بنك الصور" })[lang]}</strong>${p.bank.map(b => `<a class="bk" href="${b.href}"><b>${b.n}</b><span>${b.d[lang]}</span></a>`).join("")}<small>${({ pt: "Confira a licença de cada imagem antes de usar.", en: "Check each image's license before using it.", ar: "تحقق من ترخيص كل صورة قبل استخدامها." })[lang]}</small></div>` : ""}
+    ${p.prompts ? `<div class="prompts"><strong>${T[lang].ready}</strong>${p.prompts[lang].map(x => `<div class="pr"><code>${x}</code><button class="cp" data-copy="${x}">⧉</button></div>`).join("")}</div>` : ""}`;
+}
+
+/* ---------- Cronograma (duas colunas por idade) ---------- */
+function dayHtml(i, scope, lang) {
+  const d = DAYS[i], isOpen = openDay[scope] === i;
+  const col = (cls, title, list) => `<div class="col ${cls}"><h4>${title}</h4>
+      ${list.map((b, k) => `<div class="blk" style="transition-delay:${isOpen ? k * 120 + 120 : 0}ms"><div class="bnum">${k + 1}</div><div>${b}</div></div>`).join("")}
+    </div>`;
+  return `<div class="day reveal ${isOpen ? "open" : ""}" data-day="${i}" data-scope="${scope}">
+    <div class="dhead"><div class="num">${i + 1}</div><div><strong>${T[lang].day} ${i + 1}</strong><br>${d.t[lang]}</div></div>
+    <div class="dbody"><div>
+      <div class="cols">
+        ${col("m", T[lang].age_m, d.m[lang])}
+        ${col("a", T[lang].age_a, d.a[lang])}
+      </div>
+    </div></div></div>`;
+}
+
+function repaintSelections() {
+  document.querySelectorAll("[data-idx]").forEach(c => c.classList.toggle("sel", sel.projects === +c.dataset.idx));
+  paintDetail(current);
+  ["schedule", "home"].forEach(scope => {
+    const box = scope === "schedule" ? document.getElementById("dayList") : document.getElementById("homeDays");
+    box.querySelectorAll(".day").forEach(d => {
+      const isOpen = openDay[scope] === +d.dataset.day;
+      d.classList.toggle("open", isOpen);
+      d.querySelectorAll(".blk").forEach((b, k) => { b.style.transitionDelay = isOpen ? (k * 120 + 120) + "ms" : "0ms"; });
+    });
+    box.classList.toggle("has-open", openDay[scope] !== null);
+  });
+}
+
+/* ---------- Recursos ---------- */
+function renderResources(lang) {
+  document.getElementById("promptList").innerHTML = PROMPTS.map(p => `
+    <div class="card wide"><div class="pr"><code>${p[lang]}</code><button class="cp" data-copy="${p[lang]}">⧉ ${T[lang].copy}</button></div></div>`).join("");
+  document.getElementById("refList").innerHTML = REFS.map(r => `
+    <div class="card clickable" data-href="${r.href}"><div class="ico">${r.ico}</div><h3>${r.t[lang]}</h3><p>${r.d[lang]}</p><span class="link">→</span></div>`).join("");
+}
+
+function renderProjects(lang) {
+  document.getElementById("projectGrid").innerHTML = projectList().map((_, i) => projCard(i, lang, i * 80)).join("");
+  paintDetail(lang);
+}
+
+// Projetos vêm do GitHub (atualizados a cada 30 min); os textos extras vêm dos dados estáticos quando o nome coincide
+function projectList() {
+  if (!liveProjects) return PROJECTS;
+  const norm = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const out = liveProjects.map(r => {
+    const st = PROJECTS.find(p => p.repo && norm(p.repo.split("/").pop()) === norm(r.name));
+    if (st) return { ...st, t: { pt: r.name, en: r.name, ar: r.name }, repo: r.url, site: st.site || r.site, tags: st.tags || r.topics.slice(0, 4) };
+    const desc = r.desc || "—";
+    return { icon: "📦", repo: r.url, site: r.site, t: { pt: r.name, en: r.name, ar: r.name }, d: { pt: desc, en: desc, ar: desc }, long: { pt: desc, en: desc, ar: desc }, tags: r.topics.length ? r.topics.slice(0, 4) : [r.language || "GitHub"] };
+  });
+  PROJECTS.filter(p => p.keep && !out.some(o => o.repo === p.repo)).forEach(p => out.push(p));
+  return out;
+}
+
+/* ---------- Novidades (GitHub) ---------- */
+function fmtDate(iso, lang) {
+  return new Date(iso).toLocaleDateString(T[lang].date_locale, { day: "2-digit", month: "short", year: "numeric" });
+}
+
+// Cada novidade leva direto ao item adicionado no GitHub (ou à seção do site)
+function newsCards(lang, limit = 6) {
+  if (liveNews && liveNews.length) {
+    return liveNews.slice(0, limit).map(r => `
+      <div class="card clickable" data-href="${r.url}">
+        <span class="badge ${r.isNew ? "g" : "y"}">${r.isNew ? T[lang].new_repo : T[lang].updated_repo}</span>
+        <h3>${r.name}</h3><p>${r.desc || "—"}</p>
+        <div class="meta"><span>${fmtDate(r.pushed, lang)}</span></div>
+        <span class="link">${T[lang].go_to} →</span></div>`).join("");
+  }
+  return NEWS_SEED.slice(0, limit).map(n => `
+    <div class="card clickable" ${n.href ? `data-href="${n.href}"` : `data-go="${n.go}"`}>
+      <span class="badge y">${n.cat[lang]}</span>
+      <h3>${n.t[lang]}</h3><p>${n.d[lang]}</p>
+      <span class="link">${T[lang].go_to} →</span></div>`).join("");
+}
+
+function renderNews(lang) {
+  document.getElementById("newsHome").innerHTML = newsCards(lang, 3);
+  document.getElementById("newsList").innerHTML = newsCards(lang, 6);
+}
+
+// Consulta os repositórios da organização a cada 30 minutos.
+// Funciona quando o site está hospedado em um servidor comum (ex.: GitHub Pages).
+async function refreshNews() {
+  try {
+    const res = await fetch(`https://api.github.com/orgs/${ORG}/repos?sort=pushed&per_page=100`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(res.status);
+    const repos = await res.json();
+    liveNews = repos.map(r => ({
+      name: r.name, url: r.html_url, desc: r.description || "", pushed: r.pushed_at,
+      isNew: Date.now() - new Date(r.created_at).getTime() < 7 * 24 * 3600 * 1000
+    }));
+    liveProjects = repos.filter(r => !/^Student-\d+$/i.test(r.name) && r.name !== ".github" && !r.fork && !r.archived).map(r => ({ name: r.name, url: r.html_url, desc: r.description || "", site: r.homepage || "", topics: r.topics || [], language: r.language || "" }));
+    renderNews(current);
+    renderProjects(current);
+  } catch (e) {
+    // Sem acesso ao GitHub: mantém as novidades de exemplo
+  }
+}
+
+/* ---------- Carrossel minimalista ---------- */
+function slideData(lang) {
+  return [
+    { n: DAYS.length, l: T[lang].stat_days, c: T[lang].cap_days, c1: "#168BFF", go: "schedule" },
+    { n: 2, l: T[lang].stat_classes, c: T[lang].cap_classes, c1: "#FFC400", go: "schedule" },
+    { n: projectList().length, l: T[lang].stat_projects, c: T[lang].cap_projects, c1: "#071A36", go: "projects" },
+    { n: "8–14", l: T[lang].stat_ages, c: T[lang].cap_ages, c1: "#0ea5e9", go: "schedule" },
+    { n: STUDENT_COUNT, l: T[lang].stat_students, c: T[lang].cap_students, c1: "#FFC400", go: "students" },
+    { n: 3, l: T[lang].stat_tools, c: T[lang].cap_tools, c1: "#168BFF", go: "resources" },
+    { n: "🆕", l: T[lang].stat_news, c: T[lang].cap_news, c1: "#7c3aed", go: "news" }
+  ];
+}
+
+function renderStage(lang) {
+  const data = slideData(lang);
+  document.getElementById("stage").innerHTML = data.map((s, k) => `
+    <div class="rect" data-k="${k}" data-go="${s.go}" style="--c:${s.c1}">
+      <div class="rnum" ${typeof s.n === "number" ? `data-count="${s.n}"` : ""}>${typeof s.n === "number" ? 0 : s.n}</div>
+      <h3>${s.l}</h3><p>${s.c}</p>
+      <em class="rx">→ ${T[lang]["nav_" + s.go] || T[lang].nav_students}</em>
+      <i class="rbar"></i>
+    </div>`).join("");
+  document.getElementById("dots").innerHTML = data.map((_, k) => `<button class="dot" data-s="${k}" aria-label="${k + 1}"></button>`).join("");
+  document.querySelectorAll(".dot").forEach(d => d.addEventListener("click", () => showSlide(+d.dataset.s)));
+}
+
+function placeRects() {
+  const rects = document.querySelectorAll(".rect"), n = rects.length;
+  const gap = window.innerWidth < 600 ? 150 : 260;
+  rects.forEach((r, k) => {
+    const d = (k - si + n) % n;
+    let x = 0, s = 0.4, o = 0;
+    if (d === 0) { s = 1; o = 1; }
+    else if (d === 1) { x = gap; s = 0.72; o = 0.6; }
+    else if (d === n - 1) { x = -gap; s = 0.72; o = 0.6; }
+    r.style.transform = `translateX(${x * dirSign}px) scale(${s})`;
+    r.style.opacity = o;
+    r.style.zIndex = d === 0 ? 3 : (d === 1 || d === n - 1) ? 2 : 1;
+    r.style.pointerEvents = o ? "auto" : "none";
+    r.classList.toggle("on", d === 0);
+  });
+  document.querySelectorAll(".dot").forEach((dt, k) => dt.classList.toggle("on", k === si));
+}
+
+function showSlide(i) {
+  const n = slideData(current).length;
+  const changed = (i + n) % n !== si;
+  si = (i + n) % n;
+  placeRects();
+  const active = document.querySelector(".rect.on .rnum");
+  if (active && active.dataset.count) { delete active.dataset.done; countUp(active); }
+  if (changed || !slideTimer) {
+    clearTimeout(slideTimer);
+    slideTimer = setTimeout(() => showSlide(si + 1), SLIDE_MS);
+  }
+}
+
+/* ---------- Código digitado e apagado (hero) ---------- */
+const SNIPPETS = [
+  ["const course = new CodeLab();", "course.start('Vibe Coding');"],
+  ["for (let i = 0; i < 3; i++) {", "  console.log('Hello, AI!');"],
+  ["function build(idea) {", "  return idea + ' → projeto';"],
+  ["git push origin main", "// publicado no GitHub ✔"]
+];
+
+function typeLine(el, texts, idx) {
+  const text = texts[idx % texts.length];
+  let n = 0;
+  const cur = document.createElement("i");
+  cur.className = "cur";
+  el.textContent = "";
+  el.appendChild(document.createTextNode(""));
+  el.appendChild(cur);
+  (function typeStep() {
+    if (n <= text.length) {
+      el.firstChild.textContent = text.slice(0, n);
+      n++;
+      setTimeout(typeStep, 55);
+    } else {
+      setTimeout(eraseStep, 1400);
+    }
+  })();
+  function eraseStep() {
+    if (n > 0) {
+      n--;
+      el.firstChild.textContent = text.slice(0, n);
+      setTimeout(eraseStep, 28);
+    } else {
+      setTimeout(() => typeLine(el, texts, idx + 1), 350);
+    }
+  }
+}
+
+function startCodeAnimation() {
+  document.querySelectorAll("#laptop-anchor, .laptop .tline").forEach((el, i) => {
+    setTimeout(() => typeLine(el, SNIPPETS[i % SNIPPETS.length], 0), i * 500);
+  });
+}
+
+/* ===== FRASES MOTIVACIONAIS (trocam a cada 10 minutos) =====
+   Frases de figuras da UAE: confira a redação exata nas fontes oficiais antes de publicar. */
+const QUOTES = [
+  { q: { pt: "Continue faminto. Continue curioso.", en: "Stay hungry. Stay foolish.", ar: "ابقَ جائعاً للمعرفة، وابقَ متعطشاً للتجربة." },
+    by: { pt: "Steve Jobs, discurso na Universidade de Stanford (2005)", en: "Steve Jobs, Stanford University commencement speech (2005)", ar: "ستيف جوبز، خطاب تخرج جامعة ستانفورد (2005)" } },
+  { q: { pt: "Eu não fracassei. Apenas descobri 10 mil maneiras que não funcionam.", en: "I have not failed. I've just found 10,000 ways that won't work.", ar: "لم أفشل، بل اكتشفت 10 آلاف طريقة لا تنجح." },
+    by: { pt: "Thomas Edison (atribuída)", en: "Thomas Edison (attributed)", ar: "توماس إديسون (منسوبة)" } },
+  { q: { pt: "Não importa o quão devagar você vá, desde que não pare.", en: "It does not matter how slowly you go as long as you do not stop.", ar: "لا يهم مدى بطء سيرك، ما دمت لا تتوقف." },
+    by: { pt: "Confúcio (atribuída)", en: "Confucius (attributed)", ar: "كونفوشيوس (منسوبة)" } },
+  { q: { pt: "A aprendizagem nunca exaure a mente.", en: "Learning never exhausts the mind.", ar: "التعلّم لا يُنهِك العقل أبداً." },
+    by: { pt: "Leonardo da Vinci (atribuída)", en: "Leonardo da Vinci (attributed)", ar: "ليوناردو دا فينشي (منسوبة)" } },
+  { q: { pt: "Quem não tem raízes não pode crescer.", en: "Those who have no roots cannot grow.", ar: "من لا جذور له لا ينمو." },
+    by: { pt: "Sheikh Zayed bin Sultan Al Nahyan, fundador da União dos Emirados Árabes", en: "Sheikh Zayed bin Sultan Al Nahyan, Founder of the UAE", ar: "الشيخ زايد بن سلطان آل نهيان، مؤسس دولة الإمارات" } },
+  { q: { pt: "Nada é impossível para quem se esforça.", en: "Nothing is impossible for those who strive.", ar: "لا شيء مستحيل لمن يجتهد." },
+    by: { pt: "Sheikh Mohammed bin Rashid Al Maktoum, Vice-Presidente e Primeiro-Ministro dos Emirados Árabes Unidos", en: "Sheikh Mohammed bin Rashid Al Maktoum, Vice President and Prime Minister of the UAE", ar: "الشيخ محمد بن راشد آل مكتوم، نائب رئيس الدولة ورئيس مجلس الوزراء" } },
+  { q: { pt: "Nossa juventude é o nosso maior patrimônio, e o conhecimento é o seu caminho.", en: "Our youth are our greatest asset, and knowledge is their path.", ar: "شبابنا أعظم ثرواتنا، والمعرفة طريقهم." },
+    by: { pt: "Sheikh Mohamed bin Zayed Al Nahyan, Presidente dos Emirados Árabes Unidos", en: "Sheikh Mohamed bin Zayed Al Nahyan, President of the UAE", ar: "الشيخ محمد بن زايد آل نهيان، رئيس دولة الإمارات العربية المتحدة" } }
+];
+
+let quoteIdx = Math.floor(Math.random() * QUOTES.length);
+
+function renderQuote(lang, animate) {
+  const el = document.getElementById("quote");
+  const Q = QUOTES[quoteIdx];
+  const write = () => {
+    el.innerHTML = `<span>${Q.q[lang]}</span><small>— ${Q.by[lang]}</small>`;
+    el.classList.remove("out");
+  };
+  if (animate) { el.classList.add("out"); setTimeout(write, 600); } else write();
+}
+
+function nextQuote() {
+  quoteIdx = (quoteIdx + 1) % QUOTES.length;
+  renderQuote(current, true);
+}
+
+/* ---------- Alunos: botão "Abrir site" quando existe index.html ---------- */
+const STUDENT_PAGES = {};
+
+function renderStudents(lang) {
+  const L = T[lang];
+  const openSite = ({ pt: "Abrir site", en: "Open site", ar: "فتح الموقع" })[lang];
+  document.getElementById("studentGrid").innerHTML = Array.from({ length: STUDENT_COUNT }, (_, k) => {
+    const id = String(k + 1).padStart(2, "0");
+    const page = STUDENT_PAGES[id];
+    return `<div class="card reveal stu" style="transition-delay:${k * 40}ms">
+      <div class="num">${id}</div><h3>${L.student} ${id}</h3><p>Student-${id}</p>
+      <div class="dbtns">
+        <a class="dbtn alt" href="https://github.com/${ORG}/Student-${id}">${L.open_repo} →</a>
+        ${page ? `<a class="dbtn" href="${page}">▶ ${openSite}</a>` : ""}
+      </div></div>`;
+  }).join("");
+}
+
+// Procura index.html em cada repositório de aluno. Usa o conteúdo bruto do GitHub (sem limite da API).
+async function checkStudents() {
+  await Promise.all(Array.from({ length: STUDENT_COUNT }, async (_, k) => {
+    const id = String(k + 1).padStart(2, "0");
+    delete STUDENT_PAGES[id];
+    for (const branch of ["main", "master"]) {
+      try {
+        const r = await fetch(`https://raw.githubusercontent.com/${ORG}/Student-${id}/${branch}/index.html`, { method: "HEAD" });
+        if (r.ok) { STUDENT_PAGES[id] = `https://${ORG.toLowerCase()}.github.io/Student-${id}/`; return; }
+      } catch (e) { /* sem acesso: sem botão */ }
+    }
+  }));
+  renderStudents(current);
+}
+
+/* ---------- Descanso de tela: 10 min sem interação ---------- */
+const REST_IDLE_MS = 10 * 60 * 1000;
+const REST_FLAG_MS = 40 * 1000;
+const REST_FACE_MS = 25 * 1000;
+const FOUNDER_IMG = "founder.jpg"; // foto do fundador, na mesma pasta do index.html
+const REST_CHARS = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ<>/{}[]();=+*#@$%&çãéíóúàèâêôõ∑∆∞≈λπΩ";
+const CELL = 12, TAIL = 14;
+let lastAct = Date.now(), restOn = false, restFrame = null, restFace = false, restT = 0;
+let cols = 0, rows = 0, drops = [], speeds = [];
+const restEl = document.getElementById("rest");
+const restCv = document.getElementById("restCv");
+const rctx = restCv.getContext("2d");
+const under = document.createElement("canvas");
+const uctx = under.getContext("2d");
+const photo = new Image();
+let photoReady = false;
+photo.onload = () => { photoReady = true; };
+photo.src = FOUNDER_IMG;
+
+// Cores da bandeira: faixa vermelha à esquerda (1/4), verde, branca e preta em faixas horizontais
+function flagColor(u, v) {
+  if (u < 0.25) return [255, 0, 0];
+  if (v < 1 / 3) return [0, 115, 47];
+  if (v < 2 / 3) return [255, 255, 255];
+  return [0, 0, 0];
+}
+
+function buildUnderlay() {
+  const img = uctx.createImageData(cols, rows);
+  if (restFace && photoReady) {
+    const pc = document.createElement("canvas");
+    pc.width = cols; pc.height = rows;
+    const pctx = pc.getContext("2d");
+    const sc = Math.max(cols / photo.width, rows / photo.height);
+    const w = photo.width * sc, h = photo.height * sc;
+    pctx.drawImage(photo, (cols - w) / 2, (rows - h) / 2, w, h);
+    const d = pctx.getImageData(0, 0, cols, rows).data;
+    for (let i = 0; i < d.length; i += 4) {
+      let g = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
+      g = Math.max(0, Math.min(255, (g - 128) * 1.25 + 128));
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = g;
+      img.data[i + 3] = 255;
+    }
+  } else {
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const c = flagColor(x / cols, y / rows), i = (y * cols + x) * 4;
+      img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
+    }
+  }
+  uctx.putImageData(img, 0, 0);
+}
+
+function setupRest() {
+  restCv.width = innerWidth; restCv.height = innerHeight;
+  cols = Math.ceil(innerWidth / CELL); rows = Math.ceil(innerHeight / CELL);
+  under.width = cols; under.height = rows;
+  drops = Array.from({ length: cols }, () => -Math.random() * rows);
+  speeds = Array.from({ length: cols }, () => 0.35 + Math.random() * 0.5);
+  buildUnderlay();
+}
+
+function restLoop(ts) {
+  if (!restOn) return;
+  const limit = restFace ? REST_FACE_MS : REST_FLAG_MS;
+  if (ts - restT > limit) {
+    restT = ts;
+    restFace = !restFace && photoReady; // alterna: bandeira -> rosto (se a foto existir) -> bandeira
+    buildUnderlay();
+  }
+  rctx.globalAlpha = 1;
+  rctx.fillStyle = "#000";
+  rctx.fillRect(0, 0, restCv.width, restCv.height);
+  rctx.imageSmoothingEnabled = false;
+  rctx.globalAlpha = 0.6;
+  rctx.drawImage(under, 0, 0, restCv.width, restCv.height);
+  rctx.globalAlpha = 1;
+  rctx.font = "bold " + CELL + "px ui-monospace,Consolas,monospace";
+  const data = uctx.getImageData(0, 0, cols, rows).data;
+  for (let x = 0; x < cols; x++) {
+    const head = Math.floor(drops[x]);
+    for (let k = 0; k < TAIL; k++) {
+      const y = head - k;
+      if (y < 0 || y >= rows) continue;
+      const i = (y * cols + x) * 4, a = 1 - k / TAIL;
+      if (k === 0) rctx.fillStyle = "#ffffff";
+      else {
+        const r = data[i], g = data[i + 1], b = data[i + 2], m = 0.35;
+        rctx.fillStyle = `rgba(${Math.round(r + (255 - r) * m)},${Math.round(g + (255 - g) * m)},${Math.round(b + (255 - b) * m)},${a})`;
+      }
+      rctx.fillText(REST_CHARS[Math.floor(Math.random() * REST_CHARS.length)], x * CELL, y * CELL + CELL);
+    }
+    drops[x] += speeds[x];
+    if (head - TAIL > rows) drops[x] = -Math.random() * 20;
+  }
+  restFrame = requestAnimationFrame(restLoop);
+}
+
+function enterRest() {
+  restOn = true;
+  restFace = false;
+  setupRest();
+  restT = performance.now();
+  restEl.classList.add("on");
+  restFrame = requestAnimationFrame(restLoop);
+}
+
+function exitRest() {
+  restOn = false;
+  restEl.classList.remove("on");
+  cancelAnimationFrame(restFrame);
+}
+
+["mousemove", "mousedown", "keydown", "touchstart", "wheel", "scroll", "click"].forEach(ev =>
+  window.addEventListener(ev, () => { lastAct = Date.now(); if (restOn) exitRest(); }, { passive: true }));
+window.addEventListener("resize", () => { if (restOn) setupRest(); });
+setInterval(() => { if (!restOn && Date.now() - lastAct > REST_IDLE_MS) enterRest(); }, 5000);
+
+/* ---------- Banner de pontos conectados ---------- */
+(function dotsBanner() {
+  const cv = document.getElementById("dots-canvas");
+  const cx = cv.getContext("2d");
+  let W, H, pts = [];
+  function size() {
+    W = cv.width = cv.offsetWidth;
+    H = cv.height = cv.offsetHeight;
+    pts = Array.from({ length: 26 }, (_, i) => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .6, vy: (Math.random() - .5) * .6, y0: i === 0
+    }));
+  }
+  function frame() {
+    cx.clearRect(0, 0, W, H);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    });
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+        if (d < 150) {
+          cx.strokeStyle = `rgba(22,139,255,${(1 - d / 150) * .8})`;
+          cx.lineWidth = 1.2;
+          cx.beginPath(); cx.moveTo(pts[i].x, pts[i].y); cx.lineTo(pts[j].x, pts[j].y); cx.stroke();
+        }
+      }
+    }
+    pts.forEach(p => {
+      cx.fillStyle = p.y0 ? "#FFC400" : "#7dd3fc";
+      cx.beginPath(); cx.arc(p.x, p.y, p.y0 ? 5 : 3, 0, Math.PI * 2); cx.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  size();
+  window.addEventListener("resize", size);
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- Fundo estilo Matrix: letras e símbolos caindo com rastro ---------- */
+(function matrixBg() {
+  const cv = document.getElementById("matrix");
+  const cx = cv.getContext("2d");
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789<>/{}[]();=+*#@$%&çãéíóúàèâêôõÇÃÉÍÓÚ∑∆∞≈λπΩ";
+  const size = 15, TAIL = 9;
+  let cols, drops, speeds;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(innerWidth / size);
+    drops = Array.from({ length: cols }, () => -Math.random() * 60);
+    speeds = Array.from({ length: cols }, () => 0.12 + Math.random() * 0.22);
+  }
+  const rnd = () => chars[Math.floor(Math.random() * chars.length)];
+  function draw() {
+    cx.fillStyle = dark ? "rgba(6,18,42,0.10)" : "rgba(244,246,250,0.10)";
+    cx.fillRect(0, 0, innerWidth, innerHeight);
+    cx.font = "bold " + size + "px ui-monospace,Consolas,monospace";
+    for (let i = 0; i < cols; i++) {
+      const head = Math.floor(drops[i]);
+      for (let k = 0; k < TAIL; k++) {
+        const y = (head - k) * size;
+        if (y < -size || y > innerHeight + size) continue;
+        const a = 1 - k / TAIL;
+        if (k === 0) cx.fillStyle = Math.random() < 0.25 ? "rgba(255,196,0,1)" : "rgba(255,255,255,0.95)";
+        else cx.fillStyle = dark ? `rgba(125,211,252,${a * 0.85})` : `rgba(22,139,255,${a * 0.9})`;
+        cx.fillText(rnd(), i * size, y);
+      }
+      if (Math.random() < 0.05) drops[i] -= 1;
+      drops[i] += speeds[i];
+      if (drops[i] * size - TAIL * size > innerHeight) {
+        drops[i] = -Math.random() * 30;
+        speeds[i] = 0.12 + Math.random() * 0.22;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
+})();
+
+/* ---------- Busca ---------- */
+function searchItems(lang) {
+  const items = [];
+  projectList().forEach((p, i) => items.push({ label: p.t[lang], sub: T[lang].nav_projects, go: "projects", idx: i }));
+  for (let n = 1; n <= STUDENT_COUNT; n++) { const id = String(n).padStart(2, "0"); items.push({ label: `${T[lang].student} ${id}`, sub: T[lang].nav_portal, go: "students" }); }
+  DAYS.forEach(d => items.push({ label: d.t[lang], sub: T[lang].nav_schedule, go: "schedule" }));
+  REFS.forEach(r => items.push({ label: r.t[lang], sub: T[lang].ai_title, href: r.href }));
+  [["home", T[lang].nav_home], ["resources", T[lang].nav_resources], ["projects", T[lang].nav_projects], ["schedule", T[lang].nav_schedule], ["news", T[lang].nav_news], ["students", T[lang].nav_portal], ["contact", T[lang].nav_contact]].forEach(([id, l]) => items.push({ label: l, sub: "Seção", go: id, kw: "site página" }));
+  PROMPTS.forEach(p => items.push({ label: p[lang].slice(0, 70), sub: T[lang].resources_title, go: "resources", kw: p[lang] }));
+  NEWS_SEED.forEach(n => items.push({ label: n.t[lang], sub: T[lang].nav_news, go: n.go || "news", href: n.href, kw: n.d[lang] }));
+  BANK.forEach(b => items.push({ label: b.n, sub: "Banco de imagens", href: b.href, kw: b.d[lang] }));
+  return items;
+}
+
+function renderSearch() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const res = q ? searchItems(current).filter(i => (i.label + " " + i.sub + " " + (i.kw || "")).toLowerCase().includes(q)).slice(0, 8) : [];
+  document.getElementById("searchResults").innerHTML = q && !res.length
+    ? `<small>${T[current].no_results}</small>`
+    : res.map(i => `<button ${i.href ? `data-href="${i.href}"` : `data-sgo="${i.go}"`} ${i.idx !== undefined ? `data-sidx="${i.idx}"` : ""}><strong>${i.label}</strong><small>${i.sub}</small></button>`).join("");
+}
+
+/* ---------- Render geral / idioma ---------- */
+function render(lang) {
+  current = lang;
+  dirSign = lang === "ar" ? -1 : 1;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T[lang][el.dataset.i18n]; });
+  document.getElementById("searchInput").placeholder = T[lang].search_ph;
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.getElementById("themeBtn").textContent = dark ? "☀️" : "🌙";
+  renderQuote(lang, false);
+
+  const L = T[lang];
+  document.getElementById("h1").innerHTML = `${L.h1a.replace(L.hl, `<span class="hl">${L.hl}</span>`)}<br>${L.h1b.replace(L.hl, `<span class="hl">${L.hl}</span>`)}`;
+
+  renderStage(lang);
+  placeRects();
+  const activeNum = document.querySelector(".rect.on .rnum");
+  if (activeNum && activeNum.dataset.count) { delete activeNum.dataset.done; countUp(activeNum); }
+
+  document.getElementById("quick").innerHTML = QUICK.map((_, i) => quickCard(i, lang)).join("");
+  document.getElementById("homeDays").innerHTML = DAYS.map((_, i) => dayHtml(i, "home", lang)).join("");
+  document.getElementById("dayList").innerHTML = DAYS.map((_, i) => dayHtml(i, "schedule", lang)).join("");
+  renderProjects(lang);
+  paintDetail(lang);
+  renderResources(lang);
+  renderNews(lang);
+  renderStudents(lang);
+  renderSearch();
+  setTimeout(observeAll, 50);
+}
+
+/* ---------- Revelação ao rolar + contagem ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+
+function observeAll() {
+  document.querySelectorAll("section.active .reveal:not(.in), .hbox.reveal:not(.in), .community.reveal:not(.in)").forEach(el => io.observe(el));
+}
+
+function countUp(el) {
+  if (el.dataset.done) return;
+  el.dataset.done = "1";
+  const target = +el.dataset.count, start = performance.now(), dur = 900;
+  (function step(now) {
+    const k = Math.min((now - start) / dur, 1);
+    el.textContent = Math.round(target * k);
+    if (k < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+/* ---------- Eventos ---------- */
+document.querySelectorAll("nav button, .portal, .logo").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab || "home")));
+document.getElementById("lang").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) render(b.dataset.lang); });
+document.getElementById("themeBtn").addEventListener("click", () => {
+  dark = !dark;
+  document.body.classList.toggle("dark", dark);
+  document.getElementById("themeBtn").textContent = dark ? "☀️" : "🌙";
+});
+document.getElementById("menuBtn").addEventListener("click", () => document.querySelector("header").classList.toggle("open"));
+document.getElementById("searchBtn").addEventListener("click", () => {
+  const p = document.getElementById("searchPanel");
+  p.classList.toggle("open");
+  if (p.classList.contains("open")) document.getElementById("searchInput").focus();
+});
+document.getElementById("searchInput").addEventListener("input", renderSearch);
+window.addEventListener("resize", placeRects);
+
+document.addEventListener("click", e => {
+  const t = e.target;
+
+  // Qualquer link externo abre em uma nova aba, sem sair do site
+  const link = t.closest("a[href]");
+  if (link && /^https?:/.test(link.getAttribute("href"))) {
+    e.preventDefault();
+    window.open(link.href, "_blank", "noopener");
+    return;
+  }
+
+
+  const sg = t.closest("[data-sgo]");
+  if (sg) {
+    showTab(sg.dataset.sgo);
+    if (sg.dataset.sidx !== undefined) sel.projects = +sg.dataset.sidx;
+    repaintSelections();
+    document.getElementById("searchPanel").classList.remove("open");
+    return;
+  }
+
+  const href = t.closest("[data-href]");
+  if (href) { window.open(href.dataset.href, "_blank", "noopener"); return; }
+
+  const go = t.closest("[data-go]");
+  if (go) { showTab(go.dataset.go); if (go.dataset.anchor) setTimeout(() => document.getElementById(go.dataset.anchor)?.scrollIntoView({ behavior: "smooth", block: "start" }), 250); return; }
+
+  const cp = t.closest("[data-copy]");
+  if (cp) { navigator.clipboard?.writeText(cp.dataset.copy); cp.textContent = "✔"; setTimeout(() => cp.textContent = "⧉", 1200); return; }
+
+  const close = t.closest("[data-close]");
+  if (close) { sel.projects = null; repaintSelections(); return; }
+
+  const pc = t.closest("[data-idx]");
+  if (pc) { const i = +pc.dataset.idx; sel.projects = sel.projects === i ? null : i; repaintSelections(); return; }
+
+  const day = t.closest(".day[data-day]");
+  if (day) { const scope = day.dataset.scope, i = +day.dataset.day; openDay[scope] = openDay[scope] === i ? null : i; repaintSelections(); return; }
+
+  // Clique em espaço vazio ou fora das ferramentas: limpa a seleção
+  const inside = t.closest(".detail, .search, header, .rect, .dots, a, button, input, .hbox, .community, .qcard");
+  if (!inside && (sel.projects !== null || openDay.schedule !== null || openDay.home !== null)) {
+    sel.projects = null; openDay.schedule = null; openDay.home = null; repaintSelections();
+  }
+});
+
+render("en");
+showSlide(0);
+startCodeAnimation();
+refreshNews();
+setInterval(refreshNews, 30 * 60 * 1000);
+setInterval(nextQuote, 10 * 60 * 1000);
+checkStudents();
+setInterval(checkStudents, 5 * 60 * 1000);
+</script>
+</body>
+</html>
